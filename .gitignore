@@ -1,0 +1,25 @@
+# ---------- gizli ayarlar ----------
+# C#: anahtarlar user-secrets'ta (proje klasörünün dışında) ya da sunucunun ortam değişkenlerinde durur.
+appsettings.Development.json
+appsettings.Production.json
+appsettings.*.local.json
+# baslat.ps1'in okuduğu anahtar dosyaları (sunum için depoya ayrıca eklendi; depo gizli kalmalı)
+appsettings.Sunum.json
+appsettings.Yerel.json
+.env
+
+# ---------- derleme çıktıları ----------
+bin/
+obj/
+.vs/
+TestResults/
+yayin/
+*.user
+
+# ---------- ders dosyaları ----------
+# ders PDF'leri depoya konmaz
+lab/
+# ders ödevi PDF'i
+tasarim.pdf
+# yardımcı araçlar (plantuml.jar)
+araclar/

@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TeknoHaber.Api/TeknoHaber.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TeknoHaber.Tests/TeknoHaber.Tests.csproj" />
+  </Folder>
+</Solution>

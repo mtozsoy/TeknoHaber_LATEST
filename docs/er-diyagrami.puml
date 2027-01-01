@@ -1,0 +1,331 @@
+@startuml er-kavramsal
+' Kavramsal E-R diyagramı (UML sınıf diyagramı): varlıklar, ilişkiler, çokluklar.
+' Altı çizili nitelik anahtardır, "/" türetilmiş niteliği gösterir. FK'ler burada yoktur: ilişki çizgisiyle gösterilir.
+' Nitelikli M:N ilişkiler ilişki sınıfı (kesik çizgiyle bağlı) olarak gösterilir.
+!pragma layout smetana
+hide circle
+hide empty members
+skinparam shadowing false
+skinparam classBackgroundColor #F5F9FF
+skinparam classBorderColor #3B5B8C
+skinparam nodesep 70
+skinparam ranksep 70
+skinparam dpi 130
+title TeknoHaber - Kavramsal E-R Diyagramı (UML)
+
+class Kullanici {
+  {field} <u>KullaniciID</u>
+  {field} KullaniciAdi
+  {field} Eposta
+  {field} SifreHash
+  {field} SifreTuz
+  {field} AdSoyad
+  {field} KayitTarihi
+  {field} Rol
+  {field} AktifMi
+}
+class TelegramHesap {
+  {field} <u>TelegramChatID</u>
+  {field} TelegramKullaniciAdi
+  {field} BaglanmaTarihi
+}
+class HesapBaglamaKodu {
+  {field} <u>Kod</u>
+  {field} OlusturmaZamani
+  {field} SonKullanmaZamani
+  {field} KullanilmaZamani
+}
+class Kategori {
+  {field} <u>KategoriID</u>
+  {field} Ad
+  {field} Slug
+  {field} Aciklama
+}
+class AnahtarKelime {
+  {field} <u>KelimeID</u>
+  {field} Kelime
+  {field} Agirlik
+}
+class Kaynak {
+  {field} <u>KaynakID</u>
+  {field} Ad
+  {field} AnaDomain
+  {field} RssUrl
+  {field} KaynakTuru
+  {field} Dil
+  {field} TaramaAraligiDk
+  {field} AktifMi
+  {field} EklenmeTarihi
+  {field} AktiflesmeTaramaID
+}
+class Haber {
+  {field} <u>HaberID</u>
+  {field} Baslik
+  {field} Ozet
+  {field} Url
+  {field} GorselUrl
+  {field} YayinTarihi
+  {field} EklenmeTarihi
+  {field} EklemeYolu
+  {field} /OkunmaSayisi
+}
+class TaramaKaydi {
+  {field} <u>TaramaID</u>
+  {field} BaslangicZamani
+  {field} BitisZamani
+  {field} Durum
+  {field} BulunanSayisi
+  {field} EklenenSayisi
+  {field} TekrarSayisi
+  {field} HataliSayisi
+  {field} HataMesaji
+}
+class Sohbet {
+  {field} <u>SohbetID</u>
+  {field} Kanal
+  {field} Baslik
+  {field} BaslangicTarihi
+  {field} /SonMesajTarihi
+}
+class Mesaj {
+  {field} <u>MesajID</u>
+  {field} Rol
+  {field} Icerik
+  {field} GonderimTarihi
+  {field} KullanilanModel
+}
+class AgentArastirma {
+  {field} <u>ArastirmaID</u>
+  {field} Sorgu
+  {field} Durum
+  {field} BaslangicZamani
+  {field} BitisZamani
+  {field} KullanilanSaglayici
+  {field} HataMesaji
+}
+class AracCagrisi {
+  {field} <u>CagriID</u>
+  {field} AracAdi
+  {field} Parametreler
+  {field} SonucOzeti
+  {field} Basarili
+  {field} Zaman
+}
+
+class HaberKategori #FFF8E1 {
+  GuvenSkoru
+  AtamaYontemi
+}
+class OkumaGecmisi #FFF8E1 {
+  OkunmaTarihi
+  Kanal
+}
+class KayitliHaber #FFF8E1 {
+  KayitTarihi
+  Notu
+}
+class KullaniciIlgiAlani #FFF8E1 {
+  EklenmeTarihi
+}
+class ArastirmaSonuc #FFF8E1 {
+  Sira
+}
+
+Kullanici "1" *-- "0..1" TelegramHesap : sahiptir
+Kullanici "1" *-- "0..*" HesapBaglamaKodu : üretir
+Kullanici "1" *-- "0..*" Sohbet : başlatır
+Sohbet "1" *-- "0..*" Mesaj : içerir
+Sohbet "1" *-- "0..*" AgentArastirma : yaptırır
+AgentArastirma "1" *-- "0..*" AracCagrisi : çağırır
+Kaynak "1" -- "0..*" Haber : yayımlar
+Kaynak "1" -- "0..*" TaramaKaydi : taranır
+Kategori "1" *-- "0..*" AnahtarKelime : tanımlanır
+Kategori "0..1 üst" -- "0..* alt" Kategori
+
+Haber "0..*" -- "1..*" Kategori
+(Haber, Kategori) .. HaberKategori
+Kullanici "0..*" -- "0..*" Haber : okur
+(Kullanici, Haber) .. OkumaGecmisi
+Kullanici "0..*" -- "0..*" Haber : kaydeder
+(Kullanici, Haber) .. KayitliHaber
+Kullanici "0..*" -- "0..*" Kategori : ilgilenir
+(Kullanici, Kategori) .. KullaniciIlgiAlani
+AgentArastirma "0..*" -- "0..*" Haber : bulur
+(AgentArastirma, Haber) .. ArastirmaSonuc
+@enduml
+
+@startuml er-mantiksal
+' Mantıksal diyagram: sütunlar gerçek şemadan üretilmiştir. "/" hesaplanmış sütunu, [0..1] NULL olabileni gösterir.
+' M:N ilişkiler burada ilişki tablosuna dönüşmüş hâldedir.
+!pragma layout smetana
+hide circle
+hide empty members
+skinparam shadowing false
+skinparam classBackgroundColor #F5F9FF
+skinparam classBorderColor #3B5B8C
+skinparam nodesep 70
+skinparam ranksep 70
+skinparam dpi 130
+title TeknoHaber - Mantıksal Diyagram (17 tablo)
+
+class AgentArastirma {
+  {field} ArastirmaID : BIGINT <<PK>>
+  {field} SohbetID : BIGINT <<FK>>
+  {field} Sorgu : NVARCHAR(500)
+  {field} Durum : VARCHAR(12)
+  {field} BaslangicZamani : DATETIME2(0)
+  {field} BitisZamani : DATETIME2(0) [0..1]
+  {field} KullanilanSaglayici : VARCHAR(20) [0..1]
+  {field} HataMesaji : NVARCHAR(1000) [0..1]
+}
+class AnahtarKelime {
+  {field} KelimeID : INT <<PK>>
+  {field} KategoriID : INT <<FK>>
+  {field} Kelime : NVARCHAR(60)
+  {field} Agirlik : DECIMAL(3,2)
+  {field} /KelimeNormal : NVARCHAR(60)
+}
+class AracCagrisi {
+  {field} CagriID : BIGINT <<PK>>
+  {field} ArastirmaID : BIGINT <<FK>>
+  {field} AracAdi : VARCHAR(50)
+  {field} Parametreler : NVARCHAR(MAX) [0..1]
+  {field} SonucOzeti : NVARCHAR(2000) [0..1]
+  {field} Basarili : BIT
+  {field} Zaman : DATETIME2(3)
+}
+class ArastirmaSonuc #FFF8E1 {
+  {field} ArastirmaID : BIGINT <<PK>> <<FK>>
+  {field} HaberID : BIGINT <<PK>> <<FK>>
+  {field} Sira : TINYINT
+}
+class Haber {
+  {field} HaberID : BIGINT <<PK>>
+  {field} KaynakID : INT <<FK>>
+  {field} Baslik : NVARCHAR(500)
+  {field} Ozet : NVARCHAR(2000) [0..1]
+  {field} Url : NVARCHAR(1000)
+  {field} /UrlHash : BINARY(32)
+  {field} /BaslikHash : BINARY(32)
+  {field} GorselUrl : NVARCHAR(1000) [0..1]
+  {field} YayinTarihi : DATETIME2(0) [0..1]
+  {field} EklenmeTarihi : DATETIME2(0)
+  {field} EklemeYolu : VARCHAR(10)
+  {field} OkunmaSayisi : INT
+}
+class HaberKategori #FFF8E1 {
+  {field} HaberID : BIGINT <<PK>> <<FK>>
+  {field} KategoriID : INT <<PK>> <<FK>>
+  {field} GuvenSkoru : DECIMAL(3,2)
+  {field} AtamaYontemi : VARCHAR(15)
+}
+class HesapBaglamaKodu {
+  {field} Kod : CHAR(8) <<PK>>
+  {field} KullaniciID : INT <<FK>>
+  {field} OlusturmaZamani : DATETIME2(0)
+  {field} SonKullanmaZamani : DATETIME2(0)
+  {field} KullanilmaZamani : DATETIME2(0) [0..1]
+}
+class Kategori {
+  {field} KategoriID : INT <<PK>>
+  {field} Ad : NVARCHAR(80)
+  {field} Slug : VARCHAR(80)
+  {field} Aciklama : NVARCHAR(400) [0..1]
+  {field} UstKategoriID : INT [0..1] <<FK>>
+}
+class KayitliHaber #FFF8E1 {
+  {field} KullaniciID : INT <<PK>> <<FK>>
+  {field} HaberID : BIGINT <<PK>> <<FK>>
+  {field} KayitTarihi : DATETIME2(0)
+  {field} Notu : NVARCHAR(500) [0..1]
+}
+class Kaynak {
+  {field} KaynakID : INT <<PK>>
+  {field} Ad : NVARCHAR(100)
+  {field} AnaDomain : VARCHAR(253)
+  {field} RssUrl : NVARCHAR(500) [0..1]
+  {field} KaynakTuru : VARCHAR(12)
+  {field} Dil : CHAR(2)
+  {field} TaramaAraligiDk : SMALLINT
+  {field} AktifMi : BIT
+  {field} EklenmeTarihi : DATETIME2(0)
+  {field} AktiflesmeTaramaID : BIGINT
+}
+class Kullanici {
+  {field} KullaniciID : INT <<PK>>
+  {field} KullaniciAdi : NVARCHAR(50)
+  {field} Eposta : NVARCHAR(256) [0..1]
+  {field} SifreHash : VARBINARY(64) [0..1]
+  {field} SifreTuz : VARBINARY(16) [0..1]
+  {field} AdSoyad : NVARCHAR(100) [0..1]
+  {field} KayitTarihi : DATETIME2(0)
+  {field} Rol : VARCHAR(10)
+  {field} AktifMi : BIT
+}
+class KullaniciIlgiAlani #FFF8E1 {
+  {field} KullaniciID : INT <<PK>> <<FK>>
+  {field} KategoriID : INT <<PK>> <<FK>>
+  {field} EklenmeTarihi : DATETIME2(0)
+}
+class Mesaj {
+  {field} MesajID : BIGINT <<PK>>
+  {field} SohbetID : BIGINT <<FK>>
+  {field} Rol : VARCHAR(10)
+  {field} Icerik : NVARCHAR(MAX)
+  {field} GonderimTarihi : DATETIME2(3)
+  {field} KullanilanModel : VARCHAR(80) [0..1]
+}
+class OkumaGecmisi #FFF8E1 {
+  {field} KullaniciID : INT <<PK>> <<FK>>
+  {field} HaberID : BIGINT <<PK>> <<FK>>
+  {field} OkunmaTarihi : DATETIME2(0)
+  {field} Kanal : VARCHAR(8)
+}
+class Sohbet {
+  {field} SohbetID : BIGINT <<PK>>
+  {field} KullaniciID : INT <<FK>>
+  {field} Kanal : VARCHAR(8)
+  {field} Baslik : NVARCHAR(200) [0..1]
+  {field} BaslangicTarihi : DATETIME2(0)
+  {field} SonMesajTarihi : DATETIME2(0) [0..1]
+}
+class TaramaKaydi {
+  {field} TaramaID : BIGINT <<PK>>
+  {field} KaynakID : INT <<FK>>
+  {field} BaslangicZamani : DATETIME2(0)
+  {field} BitisZamani : DATETIME2(0) [0..1]
+  {field} Durum : VARCHAR(10)
+  {field} BulunanSayisi : INT
+  {field} EklenenSayisi : INT
+  {field} TekrarSayisi : INT
+  {field} HataliSayisi : INT
+  {field} HataMesaji : NVARCHAR(1000) [0..1]
+}
+class TelegramHesap {
+  {field} TelegramChatID : BIGINT <<PK>>
+  {field} KullaniciID : INT <<FK>>
+  {field} TelegramKullaniciAdi : NVARCHAR(64) [0..1]
+  {field} BaglanmaTarihi : DATETIME2(0)
+}
+
+Kullanici "1" *-- "0..1" TelegramHesap
+Kullanici "1" *-- "0..*" HesapBaglamaKodu
+Kullanici "1" *-- "0..*" Sohbet
+Sohbet "1" *-- "0..*" Mesaj
+Sohbet "1" *-- "0..*" AgentArastirma
+AgentArastirma "1" *-- "0..*" AracCagrisi
+AgentArastirma "1" -- "0..*" ArastirmaSonuc
+Haber "1" -- "0..*" ArastirmaSonuc
+Kaynak "1" -- "0..*" Haber
+Kaynak "1" -- "0..*" TaramaKaydi
+Kategori "1" *-- "0..*" AnahtarKelime
+Kategori "0..1 üst" -- "0..* alt" Kategori
+Haber "1" -- "1..*" HaberKategori
+Kategori "1" -- "0..*" HaberKategori
+Kullanici "1" -- "0..*" OkumaGecmisi
+Haber "1" -- "0..*" OkumaGecmisi
+Kullanici "1" -- "0..*" KayitliHaber
+Haber "1" -- "0..*" KayitliHaber
+Kullanici "1" -- "0..*" KullaniciIlgiAlani
+Kategori "1" -- "0..*" KullaniciIlgiAlani
+@enduml

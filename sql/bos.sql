@@ -1,0 +1,1 @@
+-- Boş örnek veri: testler veritabanını verisiz kurmak için bu dosyayı kullanır.

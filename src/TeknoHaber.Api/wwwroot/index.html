@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NewsAgent</title>
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+  <!-- giriş / kayıt -->
+  <main id="giris-ekrani" class="giris" hidden>
+    <div class="kart giris-karti">
+      <div class="marka"><span class="logo">N</span><b>NewsAgent</b></div>
+      <div class="sekmeler">
+        <button type="button" id="sekme-giris" class="secili">Giriş</button>
+        <button type="button" id="sekme-kayit">Kayıt ol</button>
+      </div>
+      <form id="giris-formu">
+        <label><span id="ad-etiketi">Kullanıcı adı veya e-posta</span>
+          <input name="kullaniciAdi" autocomplete="username" required>
+        </label>
+        <label id="eposta-alani" hidden>E-posta (isteğe bağlı)
+          <input name="eposta" type="email" autocomplete="email">
+        </label>
+        <label>Şifre
+          <input name="sifre" type="password" autocomplete="current-password" required>
+        </label>
+        <p id="giris-hatasi" class="hata" role="alert"></p>
+        <button type="submit" id="giris-dugmesi" class="ana">Giriş yap</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Telegram Bağla -->
+  <div id="uygulama" class="uygulama" hidden>
+    <aside>
+      <div class="marka">
+        <span class="logo">N</span>
+        <div><b>NewsAgent</b><small>Teknoloji haber asistanı</small></div>
+      </div>
+      <p class="baslik-kucuk">HABERLER</p>
+      <a class="menu" id="menu-haberler" href="#haberler">▤ Haber Akışı</a>
+      <p class="baslik-kucuk">AGENT</p>
+      <a class="menu" id="menu-sohbet" href="#sohbet">✦ Agent Sohbet</a>
+      <p class="baslik-kucuk">HESAP</p>
+      <a class="menu" id="menu-profil" href="#profil">☺ Profil</a>
+      <a class="menu" id="menu-telegram" href="#telegram">✈ Telegram Bağla</a>
+      <p class="baslik-kucuk yonetici-ogesi" hidden>YÖNETİM</p>
+      <a class="menu yonetici-ogesi" id="menu-yonetim" href="#yonetim" hidden>⚙ Yönetim</a>
+      <a class="menu yonetici-ogesi" id="menu-demo" href="#demo" hidden>⇄ Transaction Demo</a>
+      <div class="profil">
+        <b id="kullanici-adi"></b>
+        <button type="button" id="cikis">Çıkış</button>
+      </div>
+    </aside>
+
+    <section class="icerik" id="sayfa-haberler" hidden>
+      <header>
+        <h1>Haber Akışı</h1>
+        <p>RSS kaynaklarından ve agent araştırmalarından gelen teknoloji haberleri</p>
+      </header>
+      <form id="haber-filtresi" class="filtre">
+        <select name="gorunum" aria-label="Görünüm">
+          <option value="hepsi">Tüm haberler</option>
+          <option value="okunmamis">Okumadıklarım</option>
+          <option value="ozet">Günün özeti</option>
+        </select>
+        <select name="kategori" aria-label="Kategori"><option value="">Bütün kategoriler</option></select>
+        <input name="q" maxlength="200" placeholder="Başlıkta veya özette ara" autocomplete="off">
+        <button type="submit" class="ana">Ara</button>
+      </form>
+      <p id="haber-hatasi" class="hata sayfa-hatasi" role="alert"></p>
+      <div id="haber-listesi" class="haber-listesi" aria-live="polite"></div>
+      <div class="sayfalama">
+        <button type="button" id="onceki-sayfa" class="ikincil">‹ Önceki</button>
+        <span id="sayfa-bilgisi" class="soluk"></span>
+        <button type="button" id="sonraki-sayfa" class="ikincil">Sonraki ›</button>
+      </div>
+    </section>
+
+    <section class="icerik" id="sayfa-profil" hidden>
+      <header>
+        <h1>Profil</h1>
+        <p>Hesap bilgileri, ilgi alanları ve kaydettiğin haberler</p>
+      </header>
+      <div class="kartlar">
+        <div class="kart">
+          <h2>Hesap</h2>
+          <form id="profil-formu" class="kart-ici">
+            <p class="soluk" id="profil-bilgi"></p>
+            <label>Ad soyad <input name="adSoyad" maxlength="100" autocomplete="name"></label>
+            <label>E-posta <input name="eposta" type="email" maxlength="256" autocomplete="email"></label>
+            <button type="submit" class="ana">Kaydet</button>
+            <p id="profil-mesaji" class="soluk" role="status"></p>
+          </form>
+        </div>
+        <div class="kart">
+          <h2>Şifre değiştir</h2>
+          <form id="sifre-formu" class="kart-ici">
+            <label>Mevcut şifre <input name="eskiSifre" type="password" autocomplete="current-password" required></label>
+            <label>Yeni şifre <input name="yeniSifre" type="password" minlength="8" autocomplete="new-password" required></label>
+            <button type="submit" class="ana">Değiştir</button>
+            <p id="sifre-mesaji" class="soluk" role="status"></p>
+          </form>
+        </div>
+        <div class="kart">
+          <h2>İlgi alanları</h2>
+          <form id="ilgi-formu" class="kart-ici">
+            <p class="soluk">Seçtiğin kategorilerin haberleri "Okumadıklarım" listesinde önce gelir.</p>
+            <div id="ilgi-listesi" class="secenekler"></div>
+            <button type="submit" class="ana">Kaydet</button>
+            <p id="ilgi-mesaji" class="soluk" role="status"></p>
+          </form>
+        </div>
+        <div class="kart genis">
+          <h2>Kayıtlı haberler</h2>
+          <div id="kayitli-liste" class="kart-ici haber-listesi"></div>
+        </div>
+        <div class="kart">
+          <h2>Hesabı sil</h2>
+          <form id="hesap-sil-formu" class="kart-ici">
+            <p class="soluk">Sohbetlerin, kayıtların ve Telegram bağlantın dahil her şey kalıcı olarak silinir.</p>
+            <label>Şifre <input name="sifre" type="password" autocomplete="current-password" required></label>
+            <button type="submit" class="tehlike">Hesabımı sil</button>
+          </form>
+        </div>
+      </div>
+      <p id="profil-hatasi" class="hata sayfa-hatasi" role="alert"></p>
+    </section>
+
+    <section class="icerik" id="sayfa-yonetim" hidden>
+      <header>
+        <h1>Yönetim</h1>
+        <p>Kaynaklar, kategoriler, kullanıcılar ve tarama geçmişi</p>
+      </header>
+      <p id="yonetim-hatasi" class="hata sayfa-hatasi" role="alert"></p>
+      <div class="kartlar tek">
+        <div class="kart">
+          <h2>Kaynaklar</h2>
+          <div class="tablo-kutu"><table id="kaynak-tablosu"></table></div>
+          <form id="kaynak-formu" class="satir-formu">
+            <input name="ad" placeholder="Ad" maxlength="100" required>
+            <input name="anaDomain" placeholder="alanadi.com" maxlength="253" required>
+            <input name="rssUrl" placeholder="https://.../feed" maxlength="500" required>
+            <select name="dil"><option value="tr">tr</option><option value="en">en</option></select>
+            <input name="taramaAraligiDk" type="number" min="5" max="1440" value="60" aria-label="Tarama aralığı (dk)">
+            <button type="submit" class="ana">RSS kaynağı ekle</button>
+          </form>
+        </div>
+        <div class="kart">
+          <h2>Kategoriler</h2>
+          <div class="tablo-kutu"><table id="kategori-tablosu"></table></div>
+          <form id="kategori-formu" class="satir-formu">
+            <input name="ad" placeholder="Ad" maxlength="80" required>
+            <input name="slug" placeholder="slug (ör. robotik)" maxlength="80" pattern="[a-z0-9\-]+" required>
+            <input name="aciklama" placeholder="Açıklama (isteğe bağlı)" maxlength="400">
+            <select name="ustKategoriId" aria-label="Üst kategori"><option value="">Üst kategori yok</option></select>
+            <button type="submit" id="kategori-kaydet" class="ana">Kategori ekle</button>
+            <button type="button" id="kategori-vazgec" class="ikincil" hidden>Vazgeç</button>
+          </form>
+        </div>
+        <div id="kelime-karti" class="kart" hidden>
+          <h2 id="kelime-basligi">Anahtar kelimeler</h2>
+          <div class="tablo-kutu kisa"><table id="kelime-tablosu"></table></div>
+          <p id="kelime-hatasi" class="hata kelime-hatasi" role="alert"></p>
+          <form id="kelime-formu" class="satir-formu">
+            <input name="kelime" placeholder="Kelime" maxlength="60" required>
+            <input name="agirlik" type="number" min="0.1" max="5" step="0.05" value="1" aria-label="Ağırlık" required>
+            <button type="submit" class="ana">Kelime ekle</button>
+            <button type="button" id="kelime-kapat" class="ikincil">Kapat</button>
+          </form>
+        </div>
+        <div class="kart">
+          <h2>Son 7 gün: kategori istatistiği</h2>
+          <div class="tablo-kutu"><table id="istatistik-tablosu"></table></div>
+        </div>
+        <div class="kart">
+          <h2>Kullanıcılar</h2>
+          <div class="tablo-kutu"><table id="kullanici-tablosu"></table></div>
+        </div>
+        <div class="kart">
+          <h2>Son taramalar</h2>
+          <div class="tablo-kutu"><table id="tarama-tablosu"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="icerik" id="sayfa-demo" hidden>
+      <header>
+        <h1>Transaction Demo</h1>
+        <p>sql/08_transaction_testleri.sql senaryoları veritabanında canlı çalışır; COMMIT, ROLLBACK ve SAVEPOINT sonucu görülür</p>
+      </header>
+      <p id="demo-hatasi" class="hata sayfa-hatasi" role="alert"></p>
+      <div id="demo-listesi" class="kartlar tek"></div>
+    </section>
+
+    <section class="icerik sohbet-sayfasi" id="sayfa-sohbet" hidden>
+      <header>
+        <h1>Agent Sohbet</h1>
+        <p>Haberleri sor; gerekirse internette de araştırır</p>
+      </header>
+      <div class="sohbet-ust">
+        <select id="sohbet-sec" aria-label="Sohbet seç"></select>
+        <button type="button" id="yeni-sohbet" class="ikincil">Yeni sohbet</button>
+      </div>
+      <div id="mesajlar" class="mesajlar" aria-live="polite"></div>
+      <form id="soru-formu" class="soru-formu">
+        <input name="soru" maxlength="2000" placeholder="Ör. bugün yapay zekada ne oldu?" autocomplete="off" required>
+        <button type="submit" class="ana">Gönder</button>
+      </form>
+    </section>
+
+    <section class="icerik" id="sayfa-telegram" hidden>
+      <header>
+        <h1>Telegram Bağla</h1>
+        <p>Web ve Telegram hesabını birleştir</p>
+      </header>
+
+      <div class="kartlar">
+        <div class="kart">
+          <h2>Nasıl bağlanır?</h2>
+          <ol class="adimlar">
+            <li><b>Kod oluştur</b>Sağdaki düğmeye bas. Kod 10 dakika geçerlidir.</li>
+            <li><b>Botu aç</b><span id="bot-adimi">Telegram'da botu başlat.</span></li>
+            <li><b>Kodu gönder</b>Bota <code>/bagla KOD</code> yaz.</li>
+            <li><b>Hepsi bu</b>Hesaplar tek transaction ile birleşir; Telegram'daki sohbetlerin bu hesaba taşınır.</li>
+          </ol>
+        </div>
+
+        <div class="kart">
+          <h2>Bağlantı kodu</h2>
+
+          <!-- henüz kod yok -->
+          <div id="kod-yok" class="orta" hidden>
+            <div class="simge">🔗</div>
+            <p id="kod-yok-yazisi" class="soluk">Henüz kod oluşturulmadı.</p>
+            <button type="button" class="ana" data-kod-olustur>Kod oluştur</button>
+          </div>
+
+          <!-- kod gösteriliyor -->
+          <div id="kod-var" class="orta" hidden>
+            <div id="kod" class="kod"></div>
+            <p class="soluk">Kalan süre: <b id="sayac"></b></p>
+            <img id="qr" alt="Botu açan QR kodu" width="180" height="180">
+            <a id="bot-linki" class="ana" target="_blank" rel="noopener">Telegram'da aç</a>
+            <p class="soluk">veya bota <code id="komut"></code> yaz</p>
+            <button type="button" class="ikincil" data-kod-olustur>Yeni kod</button>
+          </div>
+
+          <!-- hesap bağlı -->
+          <div id="bagli" class="orta" hidden>
+            <div class="simge">✅</div>
+            <p><b>Telegram bağlı</b></p>
+            <p id="bagli-bilgi" class="soluk"></p>
+            <button type="button" id="kaldir" class="tehlike">Bağlantıyı kaldır</button>
+          </div>
+
+          <p id="hata" class="hata orta" role="alert"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
