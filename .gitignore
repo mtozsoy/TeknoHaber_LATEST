@@ -3,7 +3,7 @@
 appsettings.Development.json
 appsettings.Production.json
 appsettings.*.local.json
-# baslat.ps1'in okuduğu anahtar dosyaları (sunum için depoya ayrıca eklendi; depo gizli kalmalı)
+# baslat.ps1'in okuduğu anahtar dosyaları (depo herkese açık; commit edilmez)
 appsettings.Sunum.json
 appsettings.Yerel.json
 .env

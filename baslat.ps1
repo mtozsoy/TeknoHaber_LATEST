@@ -1,5 +1,5 @@
 ﻿# Uygulamayı yerelde başlatır.  Kullanım (depo kökünde):  .\baslat.ps1
-# Anahtarlar depo kökündeki appsettings.Sunum.json / appsettings.Yerel.json dosyalarından okunur (depo gizli kalmalı).
+# Anahtarlar depo kökündeki appsettings.Sunum.json / appsettings.Yerel.json dosyalarından okunur (depoda yoktur, commit edilmez).
 foreach ($dosya in 'appsettings.Sunum.json', 'appsettings.Yerel.json') {
     $yol = Join-Path $PSScriptRoot $dosya
     if (-not (Test-Path $yol)) { continue }

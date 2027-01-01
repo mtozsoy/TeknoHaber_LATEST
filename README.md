@@ -89,9 +89,17 @@ Anahtar verilmeden de çalışır: haberler, profil, yönetim ve Transaction Dem
 
 ## 4. Gizli ayarlar (API anahtarları, bot token'ı)
 
-`baslat.ps1`, depo kökündeki `appsettings.Sunum.json` (Groq, Gemini) ve `appsettings.Yerel.json` (Telegram) dosyaları varsa anahtarları oradan okur. Bu dosyalar sunum için depoya eklenmiştir; depo gizli tutulmalı, değerlendirmeden sonra anahtarlar iptal edilmelidir.
+`baslat.ps1`, depo kökündeki `appsettings.Sunum.json` (Groq, Gemini) ve `appsettings.Yerel.json` (Telegram) dosyaları varsa anahtarları oradan okur. Bu dosyalar depoda yoktur ve `.gitignore` ile dışarıda tutulur; kendi anahtarlarınızla siz oluşturursunuz. Depo herkese açık olduğu için anahtarları hiçbir zaman commit etmeyin. Sırasıyla içerikleri:
 
-Kendi anahtarlarınızla çalışmak için `user-secrets` kullanın. Bu yolla girilen değerler Windows kullanıcı profilinde durur, depoya girmez. `src/TeknoHaber.Api` klasöründe:
+```json
+{ "Groq": { "ApiKey": "<groq anahtarı>" }, "Gemini": { "ApiKey": "<gemini anahtarı>" } }
+```
+
+```json
+{ "Telegram": { "Token": "<BotFather'dan alınan token>" } }
+```
+
+Dosya oluşturmak istemezseniz `user-secrets` kullanın. Bu yolla girilen değerler Windows kullanıcı profilinde durur, depoya girmez. `src/TeknoHaber.Api` klasöründe:
 
 ```powershell
 dotnet user-secrets set "Groq:ApiKey" "<groq anahtarı>"
